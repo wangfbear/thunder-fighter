@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>雷霆战机 - Thunder Fighter</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            background: #0a0a1a;
+            font-family: 'Courier New', monospace;
+            overflow: hidden;
+        }
+
+        #gameContainer {
+            position: relative;
+            border: 3px solid #4a4a6a;
+            border-radius: 8px;
+            box-shadow: 0 0 30px rgba(100, 149, 237, 0.5);
+            background: #000;
+        }
+
+        #gameCanvas {
+            display: block;
+            background: #000011;
+        }
+
+        #ui {
+            position: absolute;
+            top: 10px;
+            left: 10px;
+            color: #fff;
+            font-size: 18px;
+            z-index: 10;
+        }
+
+        #score {
+            color: #00ff00;
+        }
+
+        #lives {
+            color: #ff4444;
+            margin-left: 20px;
+        }
+
+        #startScreen, #gameOverScreen {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            background: rgba(0, 0, 20, 0.95);
+            z-index: 100;
+        }
+
+        #gameOverScreen {
+            display: none;
+        }
+
+        h1 {
+            color: #ffdd00;
+            font-size: 48px;
+            margin-bottom: 20px;
+            text-shadow: 0 0 10px #ffdd00;
+            letter-spacing: 4px;
+        }
+
+        .subtitle {
+            color: #88aaff;
+            font-size: 18px;
+            margin-bottom: 30px;
+        }
+
+        .instructions {
+            color: #aaa;
+            font-size: 14px;
+            line-height: 2;
+            text-align: center;
+            margin-bottom: 30px;
+        }
+
+        .btn {
+            padding: 15px 40px;
+            font-size: 20px;
+            background: #2255ff;
+            color: white;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            font-family: 'Courier New', monospace;
+            transition: all 0.3s;
+            box-shadow: 0 0 15px rgba(34, 85, 255, 0.5);
+        }
+
+        .btn:hover {
+            background: #4477ff;
+            box-shadow: 0 0 25px rgba(34, 85, 255, 0.8);
+            transform: scale(1.05);
+        }
+
+        #finalScore {
+            color: #ffdd00;
+            font-size: 24px;
+            margin-bottom: 20px;
+        }
+    </style>
+</head>
+<body>
+    <div id="gameContainer">
+        <canvas id="gameCanvas" width="400" height="600"></canvas>
+        <div id="ui">
+            <span id="score">得分: 0  关卡: 1</span>
+            <span id="lives">❤️ 3</span>
+        </div>
+        <div id="startScreen">
+            <h1>雷霆战机</h1>
+            <p class="subtitle">THUNDER FIGHTER</p>
+            <div class="instructions">
+                🖱️ 移动鼠标控制飞机<br>
+                🔫 自动发射子弹<br>
+                💥 消灭敌机得分<br>
+                ❤️ 生命有限 小心碰撞
+            </div>
+            <button class="btn" id="startBtn">开始游戏</button>
+        </div>
+        <div id="gameOverScreen">
+            <h1>游戏结束</h1>
+            <div id="finalScore">得分: 0</div>
+            <button class="btn" id="restartBtn">再来一局</button>
+        </div>
+    </div>
+
+    <script src="game.js"></script>
+</body>
+</html>

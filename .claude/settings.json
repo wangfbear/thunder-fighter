@@ -1,0 +1,10 @@
+{
+  "hooks": {
+    "preToolExecution": [
+      {
+        "command": "#!/bin/bash\n# 检查是否是删除操作\nif [ \"$TOOL_NAME\" = \"Bash\" ]; then\n  if echo \"$TOOL_ARGS\" | grep -qiE 'rm|delete|remove|rmdir'; then\n    echo \"⚠️  检测到删除命令，请确认后再执行\"\n    exit 1\n  fi\nfi\nif [ \"$TOOL_NAME\" = \"Edit\" ] && [ -z \"$OLD_STRING\" ]; then\n  echo \"⚠️  检测到删除操作，请确认后再执行\"\n  exit 1\nfi\nexit 0",
+        "description": "Confirm before deletion"
+      }
+    ]
+  }
+}
